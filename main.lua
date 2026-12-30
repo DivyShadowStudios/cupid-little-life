@@ -1,4 +1,6 @@
 local nubi = {}
+local room = require("room")
+local ui = require("ui")
 
 -- Animation settings
 nubi.frames = {}
@@ -50,6 +52,7 @@ end
 
 function love.draw()
   love.graphics.clear(0.055, 0.065, 0.11)
+  room.draw()
 
   if #nubi.frames == 0 then
     return
@@ -58,17 +61,15 @@ function love.draw()
   local screenWidth = love.graphics.getWidth()
   local screenHeight = love.graphics.getHeight()
   local x = screenWidth / 2
-  local groundY = screenHeight * 0.84
+  local groundY = screenHeight * 0.80
 
   local frame = nubi.frames[nubi.currentFrame]
-
-  -- Drawing a little shadow
-  love.graphics.setColor(0, 0, 0, 0.3)
-  love.graphics.ellipse("fill", screenWidth / 2, groundY + 5, 45, 10)
 
   love.graphics.setColor(1, 1, 1, 1)
 
   -- Drawing Nubi at the centre of the screen
   love.graphics.draw(frame, x, groundY, 0, nubi.scale, nubi.scale, frame:getWidth() / 2, frame:getHeight())
+
+  ui.draw()
 end
 
