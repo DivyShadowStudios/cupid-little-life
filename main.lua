@@ -31,6 +31,11 @@ function love.load()
   print("Loaded Nubi's idle frames: " .. #nubi.frames)
 end
 
+ -- Mouse input
+function love.mousepressed(x, y, button)
+  ui.mousepressed(x, y, button)
+end
+
 function love.update(dt)
   if #nubi.frames == 0 then
     return
