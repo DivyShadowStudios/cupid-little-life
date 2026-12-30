@@ -1,6 +1,6 @@
 # Little Life
 
-[![Little Life](https://cupid.hackclub.com/api/games/g3nsb3q8ty/thumbnail.png?v=b66b09994539)](https://cupid.hackclub.com/play/g3nsb3q8ty)
+[![Little Life](https://cupid.hackclub.com/api/games/g3nsb3q8ty/thumbnail.png?v=422f582f1d44)](https://cupid.hackclub.com/play/g3nsb3q8ty)
 
 no
 

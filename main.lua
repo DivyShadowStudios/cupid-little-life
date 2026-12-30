@@ -14,6 +14,10 @@ nubi.scale = 4
 function love.load()
   love.graphics.setDefaultFilter("nearest", "nearest")
 
+  -- Loading stuff
+  room.load()
+  ui.load()
+
   -- Loading the idle animation frames
   local path = "Nubi/idle"
   local files = love.filesystem.getDirectoryItems(path)
@@ -36,6 +40,10 @@ function love.mousepressed(x, y, button)
   ui.mousepressed(x, y, button)
 end
 
+function love.mousereleased(x, y, button)
+  ui.mousereleased()
+end
+
 function love.update(dt)
   if #nubi.frames == 0 then
     return
@@ -55,6 +63,17 @@ function love.update(dt)
   end
 end
 
+-- Keyboard input
+function love.keypressed(key)
+  if key == "l" then
+    room.setState("lit")
+  elseif key == "d" then
+    room.setState("dark")
+  end
+end
+
+-- Drawing the scene bro
+
 function love.draw()
   love.graphics.clear(0.055, 0.065, 0.11)
   room.draw()
@@ -70,10 +89,12 @@ function love.draw()
 
   local frame = nubi.frames[nubi.currentFrame]
 
+  local scaleFactor = math.min(screenWidth / 854, screenHeight / 480)
+
   love.graphics.setColor(1, 1, 1, 1)
 
   -- Drawing Nubi at the centre of the screen
-  love.graphics.draw(frame, x, groundY, 0, nubi.scale, nubi.scale, frame:getWidth() / 2, frame:getHeight())
+  love.graphics.draw(frame, x, groundY, 0, nubi.scale * scaleFactor, nubi.scale * scaleFactor, frame:getWidth() / 2, frame:getHeight())
 
   ui.draw()
 end

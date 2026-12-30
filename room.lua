@@ -1,24 +1,32 @@
 local room = {}
 
+room.images = {}
+room.state = "lit"
+
+function room.load()
+  room.images.lit = love.graphics.newImage("Room/room_lit.png")
+  room.images.dark = love.graphics.newImage("Room/room_dark.png")
+
+  print("Room backgrounds loaded :3")
+end
+
+function room.setState(state)
+  if room.images[state] then
+    room.state = state
+  end
+end
+
 function room.draw()
   local w = love.graphics.getWidth()
   local h = love.graphics.getHeight()
 
-  local floorY = h * 0.55
+  local background = room.images[room.state]
 
-  -- Background wall
-  love.graphics.setColor(0.055, 0.065, 0.11)
-  love.graphics.rectangle("fill", 0, 0, w, floorY)
+  if background then
+    love.graphics.setColor(1, 1, 1, 1)
 
-  -- Floor
-  love.graphics.setColor(0.09, 0.11, 0.17)
-  love.graphics.rectangle("fill", 0, floorY, w, h - floorY)
-
-  -- Wall-floor boundary
-  love.graphics.setColor(0.16, 0.19, 0.27)
-  love.graphics.rectangle("fill", 0, floorY - 4, w, 8)
-
-  love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(background, 0, 0, 0, w / background:getWidth(), h / background:getHeight())
+  end
 end
 
 return room
