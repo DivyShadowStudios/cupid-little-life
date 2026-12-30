@@ -1,0 +1,74 @@
+local nubi = {}
+
+-- Animation settings
+nubi.frames = {}
+nubi.currentFrame = 1
+nubi.frameDuration = 0.18
+nubi.timer = 0
+
+-- Display settings
+nubi.scale = 4
+
+function love.load()
+  love.graphics.setDefaultFilter("nearest", "nearest")
+
+  -- Loading the idle animation frames
+  local path = "Nubi/idle"
+  local files = love.filesystem.getDirectoryItems(path)
+
+  -- Sorting the filenames to ensure correct animation order
+  table.sort(files)
+
+  for _, file in ipairs(files) do
+    if file:match("%.png$") then
+      local image = love.graphics.newImage(path .. "/" .. file)
+      table.insert(nubi.frames, image)
+    end
+  end
+
+  print("Loaded Nubi's idle frames: " .. #nubi.frames)
+end
+
+function love.update(dt)
+  if #nubi.frames == 0 then
+    return
+  end
+
+  -- Animation timer
+  nubi.timer = nubi.timer + dt
+
+  if nubi.timer >= nubi.frameDuration then
+    nubi.timer = nubi.timer - nubi.frameDuration
+
+    nubi.currentFrame = nubi.currentFrame + 1
+
+    if nubi.currentFrame > #nubi.frames then
+      nubi.currentFrame = 1
+    end
+  end
+end
+
+function love.draw()
+  love.graphics.clear(0.055, 0.065, 0.11)
+
+  if #nubi.frames == 0 then
+    return
+  end
+
+  local screenWidth = love.graphics.getWidth()
+  local screenHeight = love.graphics.getHeight()
+  local x = screenWidth / 2
+  local groundY = screenHeight * 0.84
+
+  local frame = nubi.frames[nubi.currentFrame]
+
+  -- Drawing a little shadow
+  love.graphics.setColor(0, 0, 0, 0.3)
+  love.graphics.ellipse("fill", screenWidth / 2, groundY + 5, 45, 10)
+
+  love.graphics.setColor(1, 1, 1, 1)
+
+  -- Drawing Nubi at the centre of the screen
+  love.graphics.draw(frame, x, groundY, 0, nubi.scale, nubi.scale, frame:getWidth() / 2, frame:getHeight())
+end
+
